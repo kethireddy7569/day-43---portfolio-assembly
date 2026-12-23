@@ -1,123 +1,563 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akhila Kethireddy | Technical Portfolio</title>
+<title>Akhila Kethireddy | Portfolio</title>
 
 <style>
 :root {
-  --bg:#090d1a;
-  --panel:#121e33;
-  --teal:#5eead4;
-  --purple:#b6a0ff;
-  --text:#edf2ff;
-  --muted:#aab8cc;
-  --border:#293b58;
+    --bg: #080e1d;
+    --card: #111e36;
+    --card2: #172846;
+    --border: #293d5c;
+    --cyan: #25c9e8;
+    --blue: #5795ff;
+    --white: #f1f5fc;
+    --muted: #aabbd2;
 }
-*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-.container{width:91%;max-width:1200px;margin:auto}
-header{position:sticky;top:0;z-index:10;background:#10182bf5;border-bottom:1px solid var(--border);padding:14px 4.5%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{color:var(--teal);font-size:21px;font-weight:bold}
-nav{display:flex;gap:13px;flex-wrap:wrap}
-nav a{color:#e3eafa;text-decoration:none;font-size:12px}
-nav a:hover{color:var(--teal)}
-section{padding:58px 0;scroll-margin-top:75px}
-.hero{min-height:440px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
-.eyebrow,.kicker{color:var(--teal);font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(38px,6vw,62px);line-height:1.15;margin:18px 0}
-.gradient{background:linear-gradient(90deg,var(--teal),var(--purple));background-clip:text;color:transparent}
-.subtitle,.description,.muted{color:var(--muted)}
-.button{display:inline-block;margin:16px 7px 0 0;padding:10px 15px;border:0;border-radius:8px;background:var(--teal);color:#07111f;text-decoration:none;font-weight:bold;font-size:12px;cursor:pointer}
-.button.secondary{background:#192741;color:white;border:1px solid var(--border)}
-.profile{padding:28px;text-align:center;border:1px solid var(--border);border-radius:22px;background:linear-gradient(145deg,#192741,#11182b);box-shadow:0 15px 40px #0004}
-.avatar{width:90px;height:90px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),var(--purple));color:#07111f;font-size:29px;font-weight:bold}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
-.stat{padding:12px 5px;border:1px solid var(--border);border-radius:10px}
-.stat strong{display:block;color:var(--teal);font-size:23px}
-.stat span{font-size:11px;color:var(--muted)}
-.section-title{font-size:clamp(27px,4vw,38px);margin:8px 0}
-.section-description{max-width:850px;color:var(--muted);font-size:14px;margin-bottom:25px}
-.overview-grid,.task-grid,.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.overview-card,.task-card,.project-card,.skill-panel{padding:21px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(145deg,#17243c,#101729);transition:.25s}
-.overview-card:hover,.task-card:hover,.project-card:hover,.skill-panel:hover{transform:translateY(-4px);border-color:var(--teal)}
-.overview-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#5eead415;font-size:23px;margin-bottom:12px}
-.overview-card h3,.project-card h3{color:var(--teal);font-size:16px;margin-bottom:8px}
-.overview-card p,.overview-card li,.project-card p{color:var(--muted);font-size:12px}
-.overview-card ul{padding-left:18px;margin:10px 0}
-.tag{display:inline-block;background:#233550;color:#dce8f7;padding:5px 8px;margin:3px 3px 0 0;border-radius:6px;font-size:10px}
-.dashboard,.architecture{padding:22px;border:1px solid var(--border);border-radius:18px;background:#0e1526}
-.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.count{color:var(--teal);font-size:12px}
-.filters{margin:18px 0}
-input{width:100%;padding:13px;border:1px solid #34425e;border-radius:9px;background:#151f33;color:white;font-size:14px}
-input:focus{outline:1px solid var(--teal)}
-.task-card{display:flex;flex-direction:column;min-height:225px;padding:18px}
-.task-number{color:var(--teal);font-size:11px;font-weight:bold;letter-spacing:1px;margin-bottom:8px}
-.task-card h3{font-size:15px;margin-bottom:8px}
-.task-card p{color:var(--muted);font-size:12px}
-.task-card .tags{margin-top:auto;padding-top:10px}
-.details-btn{margin-top:12px;padding:9px;border:1px solid var(--border);border-radius:8px;background:#ffffff06;color:var(--teal);cursor:pointer}
-.details-btn:hover{background:#5eead415}
-.empty{display:none;text-align:center;padding:28px;color:var(--muted)}
-.project-card{padding:24px}
-.project-card p{margin:10px 0}
-.architecture-flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:10px}
-.arch-node{flex:1 1 140px;max-width:190px;min-height:135px;padding:14px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid #5eead455;border-radius:12px;background:#172b3b}
-.arch-node h3{font-size:13px;color:var(--teal);margin:7px 0}
-.arch-node p{font-size:11px;color:var(--muted)}
-.arrow{align-self:center;color:var(--teal);font-size:22px}
-.layer-list{display:grid;gap:11px;margin-top:22px}
-.layer{display:grid;grid-template-columns:140px 1fr;gap:15px;padding:15px;border:1px solid var(--border);border-radius:12px;background:#ffffff04}
-.layer-number{color:var(--teal);font-size:11px;font-weight:bold}
-.layer h3{font-size:14px}
-.layer p{font-size:12px;color:var(--muted);margin-top:4px}
-.workflow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
-.workflow-card{padding:20px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
-.workflow-card h3{font-size:15px;color:var(--purple);margin-bottom:14px}
-.workflow-step{padding:10px;text-align:center;background:#192740;border:1px solid #2c405f;border-radius:9px;font-size:12px}
-.workflow-arrow{text-align:center;color:var(--teal);padding:4px}
-.note{margin-top:16px;padding:13px;border-left:3px solid #fcd34d;border-radius:7px;background:#fcd34d0a;color:var(--muted);font-size:12px}
-.skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.skill-panel h3{font-size:16px;color:var(--teal);margin-bottom:8px}
-.skill-panel p{font-size:12px;color:var(--muted);margin-bottom:15px}
-.skill-chips{display:flex;flex-wrap:wrap;gap:8px}
-.skill-chip{padding:8px 11px;background:#1d2e49;border:1px solid #344966;border-radius:8px;color:#e2eafa;font-size:11px}
-.skill-chip:hover{border-color:var(--teal);color:var(--teal)}
-.skills-footer{margin-top:20px;padding:17px;border:1px solid #5eead42b;border-radius:13px;background:#5eead409;color:#c7d4e8;font-size:13px}
-.contact{padding:30px;text-align:center;border:1px solid var(--border);border-radius:18px;background:linear-gradient(120deg,#14233a,#211d3b)}
-footer{text-align:center;padding:25px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
-.modal{display:none;position:fixed;inset:0;z-index:50;justify-content:center;align-items:center;padding:20px;background:#030611dd}
-.modal.open{display:flex}
-.modal-content{width:min(600px,100%);max-height:85vh;overflow-y:auto;padding:25px;border:1px solid #43516d;border-radius:18px;background:#111a2e}
-.modal-content h2{color:var(--teal);margin:12px 0}
-.modal-content h3{margin-top:15px}
-.modal-content p,.modal-content li{color:var(--muted);font-size:13px}
-.modal-content ul{padding-left:20px;margin:10px 0}
-.close{float:right;padding:7px 12px;border:0;border-radius:8px;background:#263650;color:white;cursor:pointer}
-@media(max-width:950px){
- .hero{grid-template-columns:1fr}
- .overview-grid,.task-grid,.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .arch-node{max-width:none}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
-@media(max-width:600px){
- header{position:relative}
- nav{gap:9px}
- nav a{font-size:11px}
- .overview-grid,.task-grid,.project-grid,.workflow-grid,.skill-groups{grid-template-columns:1fr}
- .architecture-flow{flex-direction:column}
- .arch-node{width:100%}
- .arrow{transform:rotate(90deg)}
- .layer{grid-template-columns:1fr;gap:5px}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
 }
-@media print{
- header,.filters,.details-btn,.modal,.button{display:none!important}
- body{background:white;color:black}
- section{padding:20px 0}
- .overview-grid,.task-grid,.project-grid{grid-template-columns:repeat(2,1fr)}
- .overview-card,.task-card,.project-card,.skill-panel,.architecture,.workflow-card{background:white;color:black;break-inside:avoid}
- .overview-card p,.overview-card li,.task-card p,.project-card p,.skill-panel p{color:#333}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVIGATION */
+
+header {
+    background: rgba(8,14,29,.97);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #d8e4f5;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 11px 18px;
+    margin: 10px 7px 0 0;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--cyan);
+}
+
+.btn.primary {
+    background: linear-gradient(110deg,var(--blue),var(--cyan));
+    color: #061326;
+    font-weight: bold;
+    border: none;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 55px;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.hero-label {
+    color: var(--cyan);
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(42px,6vw,76px);
+    line-height: 1.15;
+    margin-top: 18px;
+}
+
+.hero h1 span,
+.section-title span {
+    color: var(--cyan);
+}
+
+.hero h2 {
+    font-size: 25px;
+    margin-top: 18px;
+}
+
+.hero h3 {
+    font-size: 17px;
+    color: var(--cyan);
+    margin-top: 5px;
+}
+
+.hero-description {
+    color: var(--muted);
+    margin-top: 20px;
+    max-width: 650px;
+    font-size: 15px;
+}
+
+.profile-card {
+    background: linear-gradient(145deg,#172b4b,#101d34);
+    border: 1px solid var(--border);
+    padding: 38px;
+    border-radius: 20px;
+}
+
+.avatar {
+    width: 95px;
+    height: 95px;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    background: linear-gradient(135deg,var(--blue),var(--cyan));
+    color: #07172b;
+    font-size: 34px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.profile-card h2 {
+    color: var(--cyan);
+    font-size: 23px;
+}
+
+.profile-card p {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.chip {
+    padding: 7px 12px;
+    background: #203858;
+    border-radius: 7px;
+    color: #d9eaff;
+    font-size: 12px;
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding: 80px 0;
+}
+
+.section-label {
+    color: var(--cyan);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: 38px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: var(--muted);
+    margin-bottom: 32px;
+    font-size: 15px;
+}
+
+/* CARDS */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 27px;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cyan);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.35fr .85fr;
+    gap: 20px;
+}
+
+.about-grid .card h3 {
+    color: var(--cyan);
+}
+
+.details p {
+    margin-bottom: 10px;
+}
+
+/* EXPERIENCE */
+
+.experience-card {
+    border-left: 3px solid var(--cyan);
+}
+
+.date {
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.experience-card h3 {
+    font-size: 22px;
+    margin-top: 8px;
+}
+
+.company {
+    color: var(--cyan);
+    margin: 5px 0 18px;
+}
+
+.experience-card ul {
+    padding-left: 20px;
+}
+
+.experience-card li {
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.skill-card h3 {
+    color: var(--cyan);
+    margin-bottom: 12px;
+}
+
+.skill-icon {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.project-card {
+    cursor: pointer;
+}
+
+.project-number {
+    color: #7793b9;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.project-card h3 {
+    color: var(--cyan);
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.project-tag {
+    display: inline-block;
+    background: #203858;
+    color: #b8d9ff;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.view-details {
+    display: block;
+    color: var(--cyan);
+    font-weight: bold;
+    font-size: 12px;
+    margin-top: 20px;
+    letter-spacing: 1px;
+}
+
+/* EDUCATION */
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.education-year {
+    color: var(--cyan);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.education-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: linear-gradient(145deg,#142747,#101b31);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 55px 25px;
+    text-align: center;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PROJECT POPUP */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.82);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #111e36;
+    border: 1px solid var(--cyan);
+    width: 100%;
+    max-width: 750px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    color: var(--cyan);
+    font-size: 25px;
+}
+
+.close-btn {
+    background: #263b5a;
+    color: white;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.modal-content h3 {
+    color: var(--cyan);
+    margin: 22px 0 10px;
+    font-size: 16px;
+}
+
+.modal-content p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.modal-content ul {
+    padding-left: 22px;
+}
+
+.modal-content li {
+    color: #c3d0e2;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.tech-list {
+    color: var(--cyan);
+    background: #1c3453;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    nav {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+}
+
+@media(max-width:600px) {
+    .container {
+        width: 92%;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 65px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 25px;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
 }
 </style>
 </head>
@@ -125,367 +565,771 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--border);color:v
 <body>
 
 <header>
-  <div class="logo">AK | PORTFOLIO</div>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#overview">Overview</a>
-    <a href="#tasks">Tasks</a>
-    <a href="#projects">Projects</a>
-    <a href="#architecture">Architecture</a>
-    <a href="#skills">Skills</a>
-  </nav>
-  <button class="button" onclick="window.print()">Save PDF</button>
+<nav class="container">
+    <div class="logo">AK.</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Technologies</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
 </header>
 
 <main>
-<section class="container hero" id="about">
-  <div>
-    <p class="eyebrow">PYTHON · AI · AUTOMATION</p>
-    <h1>Building useful<br><span class="gradient">workflows with AI.</span></h1>
-    <p class="subtitle">
-      Hi, I'm <strong>Akhila Kethireddy</strong>. Welcome to my
-      technical portfolio showcasing training tasks and projects
-      across Python, API integration, AI workflows, data validation,
-      activity monitoring, computer vision and networking.
+
+<!-- HOME -->
+
+<section class="container hero" id="home">
+
+    <div>
+        <p class="hero-label">GENAI TECHNICAL DEPARTMENT</p>
+
+        <h1>
+            HELLO, I'M<br>
+            <span>Akhila Kethireddy.</span>
+        </h1>
+
+        <h2>Associate Software Engineer</h2>
+        <h3>Generative AI & Backend Development</h3>
+
+        <p class="hero-description">
+            I build practical technology solutions using
+            Python, Generative AI, FastAPI and backend
+            application development. Passionate about
+            learning new technologies, solving real-world
+            problems and developing AI-powered applications.
+        </p>
+
+        <a class="btn primary"
+           href="C:\Users\akhila.k_craftechco\Documents\day 43 - portfolio assembly\Akhila Kethireddy Resume.pdf"
+           download>
+            Download Resume ↓
+        </a>
+
+        <a class="btn" href="#experience">
+            View Experience ↗
+        </a>
+
+        <a class="btn"
+           href="https://www.linkedin.com/in/kethireddy-akhila-7a444632b/"
+           target="_blank"
+           rel="noopener noreferrer">
+            LinkedIn ↗
+        </a>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar">AK</div>
+
+        <h2>GenAI & Technology</h2>
+
+        <p>
+            Associate Software Engineer focused on
+            Generative AI, backend development,
+            API integrations and automation workflows.
+        </p>
+
+        <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">Generative AI</span>
+            <span class="chip">FastAPI</span>
+            <span class="chip">REST APIs</span>
+            <span class="chip">Firebase</span>
+            <span class="chip">Automation</span>
+            <span class="chip">JavaScript</span>
+        </div>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="container" id="about">
+
+    <p class="section-label">01 / ABOUT</p>
+
+    <h2 class="section-title">
+        A little about <span>me.</span>
+    </h2>
+
+    <p class="section-description">
+        My background, professional interests and approach to technology.
     </p>
-    <a class="button" href="#tasks">Explore Tasks ↓</a>
-    <a class="button secondary" href="#projects">Major Projects</a>
-  </div>
-  <div class="profile">
-    <div class="avatar">AK</div>
-    <h2>Akhila Kethireddy</h2>
-    <p class="subtitle">Python & AI Workflow Portfolio</p>
-    <div class="stats">
-      <div class="stat"><strong>40</strong><span>Task Entries</span></div>
-      <div class="stat"><strong>02</strong><span>Major Projects</span></div>
+
+    <div class="about-grid">
+
+        <div class="card">
+            <h3>Who I Am</h3>
+
+            <p>
+                I'm Akhila Kethireddy, an Associate Software
+                Engineer at Craftechco IT Solutions Pvt Ltd,
+                Hyderabad. I have hands-on experience building
+                Generative AI and backend systems using Python,
+                FastAPI, LLM APIs, structured data validation
+                and cloud data pipelines.
+
+                I enjoy learning new technologies, solving
+                practical problems and contributing to
+                reliable application development.
+            </p>
+        </div>
+
+        <div class="card details">
+            <h3>Professional Details</h3>
+
+            <p><b>Role:</b> Associate Software Engineer</p>
+            <p><b>Specialization:</b> GenAI & Backend Development</p>
+            <p><b>Company:</b> Craftechco IT Solutions Pvt Ltd</p>
+            <p><b>Location:</b> Hyderabad, Telangana, India</p>
+
+            <p>
+                <b>GitHub:</b>
+                <a href="https://github.com/Akhila45555/Total-project"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style="color:#25c9e8">
+                    View Repository ↗
+                </a>
+            </p>
+
+            <p>
+                <b>LinkedIn:</b>
+                <a href="https://www.linkedin.com/in/kethireddy-akhila-7a444632b/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style="color:#25c9e8">
+                    View Profile ↗
+                </a>
+            </p>
+        </div>
+
     </div>
-  </div>
 </section>
 
-<section class="container" id="overview">
-  <p class="kicker">Portfolio overview</p>
-  <h2 class="section-title">Technical Overview</h2>
-  <p class="section-description">
-    An overview of technical areas represented across the training tasks
-    and major projects.
-  </p>
-  <div class="overview-grid">
-    <article class="overview-card">
-      <div class="overview-icon">🐍</div>
-      <h3>Python Development & APIs</h3>
-      <p>Build scripts, process responses and connect external services.</p>
-      <ul><li>API parsing</li><li>Error handling</li><li>Pipeline integration</li><li>Execution logging</li></ul>
-      <span class="tag">Python</span><span class="tag">REST APIs</span><span class="tag">Requests</span>
-    </article>
-    <article class="overview-card">
-      <div class="overview-icon">✧</div>
-      <h3>Generative AI & Speech</h3>
-      <p>Explore prompts, language models and speech-processing workflows.</p>
-      <ul><li>Prompt templates</li><li>LLM tool calling</li><li>Whisper transcription</li><li>Azure Speech SDK</li></ul>
-      <span class="tag">LLM</span><span class="tag">Whisper</span><span class="tag">Azure Speech</span>
-    </article>
-    <article class="overview-card">
-      <div class="overview-icon">▤</div>
-      <h3>Data Processing & Validation</h3>
-      <p>Transform records and check data quality.</p>
-      <ul><li>JSON and XML</li><li>Schema alignment</li><li>Batch validation</li><li>PII protection</li></ul>
-      <span class="tag">JSON</span><span class="tag">XML</span><span class="tag">Regex</span>
-    </article>
-    <article class="overview-card">
-      <div class="overview-icon">🗄️</div>
-      <h3>Backend & Data Storage</h3>
-      <p>Explore API services, storage and telemetry.</p>
-      <ul><li>SheetDB integration</li><li>Firebase / Firestore</li><li>Supabase integration</li><li>Audit logs</li></ul>
-      <span class="tag">FastAPI</span><span class="tag">Firebase</span><span class="tag">Supabase</span>
-    </article>
-    <article class="overview-card">
-      <div class="overview-icon">◉</div>
-      <h3>Monitoring & Computer Vision</h3>
-      <p>Explore activity events and computer-vision processing.</p>
-      <ul><li>ActivityWatch metrics</li><li>Focus timelines</li><li>Facial landmarks</li><li>Gaze calculations</li></ul>
-      <span class="tag">ActivityWatch</span><span class="tag">OpenCV</span><span class="tag">Telemetry</span>
-    </article>
-    <article class="overview-card">
-      <div class="overview-icon">⚙️</div>
-      <h3>Automation & Integration</h3>
-      <p>Connect supported services into repeatable workflows.</p>
-      <ul><li>Apify data collection</li><li>Resume matching</li><li>Ticketing APIs</li><li>AI help desk</li></ul>
-      <span class="tag">Automation</span><span class="tag">AI Agents</span><span class="tag">APIs</span>
-    </article>
-  </div>
-</section>
+<!-- EXPERIENCE -->
 
-<section class="container" id="tasks">
-  <p class="kicker">Training portfolio</p>
-  <h2 class="section-title">Day 1–40 Tasks</h2>
-  <p class="section-description">
-    Search by task name or technology and open any task to see its
-    summary and typical workflow.
-  </p>
-  <div class="dashboard">
-    <div class="dash-top">
-      <h3>Training Task Dashboard</h3>
-      <span class="count" id="resultCount">40 tasks</span>
-    </div>
-    <div class="filters">
-      <input id="search" type="search" placeholder="Search Python, Firebase, OpenCV, API..." aria-label="Search tasks">
-    </div>
-    <div class="task-grid" id="taskGrid"></div>
-    <div class="empty" id="empty">No matching tasks found.</div>
-    <p class="note">
-      Day 40 Outline VPN is intentionally excluded from the task list.
-      VPN appears separately in Major Projects. Confirm provisional
-      task titles against the original training folders before publishing.
+<section class="container" id="experience">
+
+    <p class="section-label">02 / EXPERIENCE</p>
+
+    <h2 class="section-title">
+        Professional <span>Experience.</span>
+    </h2>
+
+    <p class="section-description">
+        Hands-on engineering work and product contributions.
     </p>
-  </div>
-</section>
 
-<section class="container" id="projects">
-  <p class="kicker">Featured work</p>
-  <h2 class="section-title">Major Projects</h2>
-  <p class="section-description">Two separate project summaries.</p>
-  <div class="project-grid">
-    <article class="project-card">
-      <div class="overview-icon">📊</div>
-      <h3>01. Team Activity Monitoring System</h3>
-      <p>Collect activity events, process activity metrics, store records and present summaries on a dashboard.</p>
-      <p><strong>Workflow:</strong> ActivityWatch → Python Tracker → FastAPI → Supabase → Dashboard.</p>
-      <span class="tag">Python</span><span class="tag">ActivityWatch</span><span class="tag">FastAPI</span><span class="tag">Supabase</span>
-      <button class="details-btn" onclick="openProject('team')">View Workflow ↗</button>
-    </article>
-    <article class="project-card">
-      <div class="overview-icon">🔐</div>
-      <h3>02. VPN Configuration & Security</h3>
-      <p>A separate project summary for VPN setup, configuration, connection testing and secure network access.</p>
-      <p><strong>Workflow:</strong> Requirements → Configuration → Testing → Security Checks.</p>
-      <span class="tag">VPN</span><span class="tag">Networking</span><span class="tag">Security</span>
-      <button class="details-btn" onclick="openProject('vpn')">View Workflow ↗</button>
-    </article>
-  </div>
-</section>
+    <div class="card experience-card">
 
-<section class="container" id="architecture">
-  <p class="kicker">System design</p>
-  <h2 class="section-title">Overall System Architecture</h2>
-  <p class="section-description">
-    A conceptual overview of the input, processing, validation, storage
-    and output stages represented across the task workflows.
-  </p>
-  <div class="architecture">
-    <div class="architecture-flow">
-      <div class="arch-node"><div>📥</div><h3>1. Input Sources</h3><p>APIs, resumes, audio, video, activity events</p></div>
-      <div class="arrow">➜</div>
-      <div class="arch-node"><div>🐍</div><h3>2. Processing & AI</h3><p>Python, prompts, speech processing, automation</p></div>
-      <div class="arrow">➜</div>
-      <div class="arch-node"><div>✓</div><h3>3. Validation</h3><p>JSON, schema, regex, error and privacy checks</p></div>
-      <div class="arrow">➜</div>
-      <div class="arch-node"><div>🗄️</div><h3>4. Backend & Storage</h3><p>FastAPI, SheetDB, Firebase, Supabase</p></div>
-      <div class="arrow">➜</div>
-      <div class="arch-node"><div>📊</div><h3>5. Output</h3><p>Records, logs, metrics and dashboards</p></div>
+        <p class="date">JULY 2026 — PRESENT</p>
+
+        <h3>Associate Software Engineer</h3>
+
+        <p class="company">
+            Craftechco IT Solutions Pvt Ltd · Hyderabad, Telangana
+        </p>
+
+        <ul>
+            <li>Develop and maintain production backend services in Python and FastAPI for the Recruitr HRMS Suite and AI Assessments Suite.</li>
+            <li>Built LLM-based resume parsing using Claude prompts, strict JSON output and automatic repair retries.</li>
+            <li>Implemented batch validation pipelines with audit trails and telemetry logging to SheetDB and Firebase.</li>
+            <li>Built AI proctoring and candidate-matching workflows using Whisper, Groq Speech and OpenCV.</li>
+            <li>Developed LLM tool-calling agents for asset management and help-desk ticketing with fail-safes.</li>
+            <li>Developed a team activity tracking dashboard using ActivityWatch data, HTML, CSS and JavaScript.</li>
+            <li>Contributed to V2Ray-based secure access for the company ESS portal.</li>
+        </ul>
+
     </div>
-
-    <div class="layer-list">
-      <div class="layer"><div class="layer-number">LAYER 01</div><div><h3>Input & Data Sources</h3><p>API responses, candidate data, audio/video, activity events and user requests.</p></div></div>
-      <div class="layer"><div class="layer-number">LAYER 02</div><div><h3>Processing & AI</h3><p>Python scripts, REST API calls, prompt templates, speech processing and computer vision.</p></div></div>
-      <div class="layer"><div class="layer-number">LAYER 03</div><div><h3>Validation & Safeguards</h3><p>Structured data checks, error handling, duplicate checks, privacy masking and fail-safe logic.</p></div></div>
-      <div class="layer"><div class="layer-number">LAYER 04</div><div><h3>Backend & Storage</h3><p>Configured backend endpoints, databases, audit logs and telemetry records.</p></div></div>
-      <div class="layer"><div class="layer-number">LAYER 05</div><div><h3>Output & Monitoring</h3><p>Structured results, transcripts, activity metrics, validation logs and dashboards.</p></div></div>
-    </div>
-    <p class="note">This is a conceptual architecture, not a claim that every service is connected in one live production system.</p>
-  </div>
-
-  <h2 class="section-title" style="margin-top:32px">Project Workflows</h2>
-  <div class="workflow-grid">
-    <article class="workflow-card"><h3>01. Candidate Data Pipeline</h3><div class="workflow-step">Candidate Input</div><div class="workflow-arrow">↓</div><div class="workflow-step">Parse & Validate</div><div class="workflow-arrow">↓</div><div class="workflow-step">Duplicate / Error Checks</div><div class="workflow-arrow">↓</div><div class="workflow-step">Configured Storage & Audit Logs</div></article>
-    <article class="workflow-card"><h3>02. AI & Speech Workflow</h3><div class="workflow-step">Text or Audio Input</div><div class="workflow-arrow">↓</div><div class="workflow-step">Prompt / Speech Processing</div><div class="workflow-arrow">↓</div><div class="workflow-step">Parse and Evaluate Output</div><div class="workflow-arrow">↓</div><div class="workflow-step">Structured Result</div></article>
-    <article class="workflow-card"><h3>03. Team Activity Monitoring</h3><div class="workflow-step">ActivityWatch Events</div><div class="workflow-arrow">↓</div><div class="workflow-step">Python Tracker</div><div class="workflow-arrow">↓</div><div class="workflow-step">FastAPI Backend</div><div class="workflow-arrow">↓</div><div class="workflow-step">Supabase & Dashboard</div></article>
-    <article class="workflow-card"><h3>04. AI Help Desk</h3><div class="workflow-step">User Request</div><div class="workflow-arrow">↓</div><div class="workflow-step">Intent / Tool Selection</div><div class="workflow-arrow">↓</div><div class="workflow-step">Validate Action</div><div class="workflow-arrow">↓</div><div class="workflow-step">Response / Ticket Result</div></article>
-    <article class="workflow-card"><h3>05. VPN Workflow</h3><div class="workflow-step">Identify Requirements</div><div class="workflow-arrow">↓</div><div class="workflow-step">VPN Configuration</div><div class="workflow-arrow">↓</div><div class="workflow-step">Connection Testing</div><div class="workflow-arrow">↓</div><div class="workflow-step">Connectivity & Security Checks</div></article>
-    <article class="workflow-card"><h3>06. Monitoring & Computer Vision</h3><div class="workflow-step">Audio / Video / Activity Input</div><div class="workflow-arrow">↓</div><div class="workflow-step">Process Frames or Events</div><div class="workflow-arrow">↓</div><div class="workflow-step">Calculate Metrics / Detect Features</div><div class="workflow-arrow">↓</div><div class="workflow-step">Review Results</div></article>
-  </div>
 </section>
+
+<!-- TECHNOLOGIES -->
 
 <section class="container" id="skills">
-  <p class="kicker">Technical toolkit</p>
-  <h2 class="section-title">Skills & Technologies</h2>
-  <p class="section-description">Technologies and concepts explored across the training tasks and projects.</p>
-  <div class="skill-groups">
-    <article class="skill-panel"><h3>🐍 Programming & Development</h3><p>Programming and frontend development.</p><div class="skill-chips"><span class="skill-chip">Python</span><span class="skill-chip">HTML5</span><span class="skill-chip">CSS3</span><span class="skill-chip">JavaScript</span><span class="skill-chip">Git</span><span class="skill-chip">GitHub</span></div></article>
-    <article class="skill-panel"><h3>✧ AI & Speech Technologies</h3><p>Prompting, model integrations and speech workflows.</p><div class="skill-chips"><span class="skill-chip">LLM Prompting</span><span class="skill-chip">OpenRouter</span><span class="skill-chip">Tool Calling</span><span class="skill-chip">Whisper</span><span class="skill-chip">Azure Speech SDK</span><span class="skill-chip">Speech Evaluation</span></div></article>
-    <article class="skill-panel"><h3>🔌 APIs & Backend</h3><p>Connecting services and building backend workflows.</p><div class="skill-chips"><span class="skill-chip">REST APIs</span><span class="skill-chip">Python Requests</span><span class="skill-chip">FastAPI</span><span class="skill-chip">JSON</span><span class="skill-chip">XML</span><span class="skill-chip">python-dotenv</span></div></article>
-    <article class="skill-panel"><h3>🗄️ Data & Databases</h3><p>Data validation, storage and telemetry.</p><div class="skill-chips"><span class="skill-chip">Firebase / Firestore</span><span class="skill-chip">Supabase</span><span class="skill-chip">SheetDB</span><span class="skill-chip">Google Schema</span><span class="skill-chip">Batch Processing</span><span class="skill-chip">Audit Logging</span></div></article>
-    <article class="skill-panel"><h3>👁️ Monitoring & Computer Vision</h3><p>Activity events, focus metrics and visual processing.</p><div class="skill-chips"><span class="skill-chip">ActivityWatch</span><span class="skill-chip">OpenCV</span><span class="skill-chip">Facial Landmarks</span><span class="skill-chip">Iris Tracking</span><span class="skill-chip">Gaze Calculations</span><span class="skill-chip">Telemetry</span></div></article>
-    <article class="skill-panel"><h3>⚙️ Automation & Security</h3><p>Automated workflows, privacy and networking concepts.</p><div class="skill-chips"><span class="skill-chip">Apify</span><span class="skill-chip">Reftab</span><span class="skill-chip">AI Help Desk</span><span class="skill-chip">PII Masking</span><span class="skill-chip">Fail-Safe Logic</span><span class="skill-chip">VPN / Networking</span></div></article>
-  </div>
-  <div class="skills-footer"><strong>Technical focus:</strong> Python development, API integration, AI-assisted workflows, structured data processing, monitoring and system integration.</div>
+
+    <p class="section-label">03 / TECHNOLOGIES</p>
+
+    <h2 class="section-title">
+        Technologies I <span>work with.</span>
+    </h2>
+
+    <p class="section-description">
+        Technical areas and tools used in my development work.
+    </p>
+
+    <div class="skills-grid">
+
+        <div class="card skill-card">
+            <div class="skill-icon">⌘</div>
+            <h3>Programming</h3>
+            <p>Python, JavaScript, HTML and CSS for scripting, application logic and dashboard interfaces.</p>
+        </div>
+
+        <div class="card skill-card">
+            <div class="skill-icon">⚡</div>
+            <h3>Backend Development</h3>
+            <p>FastAPI, REST API integration, Python requests and regex input validation.</p>
+        </div>
+
+        <div class="card skill-card">
+            <div class="skill-icon">✧</div>
+            <h3>Generative AI & LLMs</h3>
+            <p>Claude API, prompt engineering, structured JSON output, tool-calling and agentic workflows.</p>
+        </div>
+
+        <div class="card skill-card">
+            <div class="skill-icon">◖</div>
+            <h3>Speech & Audio AI</h3>
+            <p>OpenAI Whisper, Groq Speech SDK and pronunciation assessment.</p>
+        </div>
+
+        <div class="card skill-card">
+            <div class="skill-icon">◎</div>
+            <h3>Computer Vision</h3>
+            <p>OpenCV, facial-landmark tracking and iris tracking.</p>
+        </div>
+
+        <div class="card skill-card">
+            <div class="skill-icon">↔</div>
+            <h3>API & Data Integration</h3>
+            <p>Firebase Firestore, SheetDB, Snipe-IT and ticketing REST APIs.</p>
+        </div>
+
+        <div class="card skill-card">
+            <div class="skill-icon">☁</div>
+            <h3>Database & Cloud</h3>
+            <p>Firebase Firestore, ActivityWatch and data pipelines.</p>
+        </div>
+
+        <div class="card skill-card">
+            <div class="skill-icon">⚒</div>
+            <h3>Development Tools</h3>
+            <p>Git, GitHub, feature-branch workflow and dashboard development.</p>
+        </div>
+
+        <div class="card skill-card">
+            <div class="skill-icon">◇</div>
+            <h3>Security & Integrations</h3>
+            <p>PII masking, .env secrets management, zero-trust middleware and V2Ray.</p>
+        </div>
+
+    </div>
 </section>
 
-<section class="container" id="contact">
-  <div class="contact">
-    <p class="kicker">Thank you for visiting</p>
-    <h2 class="section-title">Akhila Kethireddy</h2>
-    <p class="description">Python & AI Workflow Portfolio</p>
-    <p class="description">Add your verified GitHub, LinkedIn and email links here.</p>
-    <a class="button" href="#about">Back to Top ↑</a>
-  </div>
+<!-- PROJECTS -->
+
+<section class="container" id="projects">
+
+    <p class="section-label">04 / SELECTED WORK</p>
+
+    <h2 class="section-title">
+        Projects I've <span>worked on.</span>
+    </h2>
+
+    <p class="section-description">
+        Click any project to explore its implementation details.
+    </p>
+
+    <div class="projects-grid">
+
+        <div class="card project-card" onclick="showProject(0)">
+            <span class="project-number">PROJECT 01</span>
+            <br>
+            <span class="project-tag">GenAI · Backend</span>
+            <h3>Recruitr HRMS Suite</h3>
+            <p>AI-assisted recruitment workflows, candidate data processing, validation and job matching.</p>
+            <span class="view-details">VIEW PROJECT DETAILS ↗</span>
+        </div>
+
+        <div class="card project-card" onclick="showProject(1)">
+            <span class="project-number">PROJECT 02</span>
+            <br>
+            <span class="project-tag">Speech · Vision AI</span>
+            <h3>AI Assessments Suite</h3>
+            <p>Speech and vision-based candidate assessment, transcription and proctoring.</p>
+            <span class="view-details">VIEW PROJECT DETAILS ↗</span>
+        </div>
+
+        <div class="card project-card" onclick="showProject(2)">
+            <span class="project-number">PROJECT 03</span>
+            <br>
+            <span class="project-tag">LLM Agents · Automation</span>
+            <h3>AI Automation Agents</h3>
+            <p>AI tool-calling agents for asset management and help-desk ticket automation.</p>
+            <span class="view-details">VIEW PROJECT DETAILS ↗</span>
+        </div>
+
+        <div class="card project-card" onclick="showProject(3)">
+            <span class="project-number">PROJECT 04</span>
+            <br>
+            <span class="project-tag">Automation · Dashboard</span>
+            <h3>Team Activity Tracking System</h3>
+            <p>Developer focus timelines, hourly activity metrics and central dashboard.</p>
+            <span class="view-details">VIEW PROJECT DETAILS ↗</span>
+        </div>
+
+        <div class="card project-card" onclick="showProject(4)">
+            <span class="project-number">PROJECT 05</span>
+            <br>
+            <span class="project-tag">Security · Networking</span>
+            <h3>V2Ray ESS Portal Access</h3>
+            <p>V2Ray-based secure access support for the company ESS portal.</p>
+            <span class="view-details">VIEW PROJECT DETAILS ↗</span>
+        </div>
+
+    </div>
+
+    <br>
+
+    <a class="btn primary"
+       href="https://github.com/Akhila45555/Total-project"
+       target="_blank"
+       rel="noopener noreferrer">
+        Explore GitHub Repository ↗
+    </a>
+
 </section>
+
+<!-- EDUCATION -->
+
+<section class="container" id="education">
+
+    <p class="section-label">05 / EDUCATION</p>
+
+    <h2 class="section-title">
+        Academic <span>Foundation.</span>
+    </h2>
+
+    <p class="section-description">
+        My educational background.
+    </p>
+
+    <div class="education-grid">
+
+        <div class="card education-card">
+            <p class="education-year">2021 — 2024</p>
+            <h3>Bachelor of Technology (B.Tech)</h3>
+            <p>Electrical and Electronics Engineering</p>
+            <p>Sir C. V. Raman Institute of Technology and Sciences, Tadipatri.</p>
+        </div>
+
+        <div class="card education-card">
+            <p class="education-year">2018 — 2021</p>
+            <h3>Diploma</h3>
+            <p>Electrical and Electronics Engineering</p>
+            <p>Loyola Polytechnic College, Pulivendula.</p>
+        </div>
+
+        <div class="card education-card">
+            <p class="education-year">2017 — 2018</p>
+            <h3>Secondary School</h3>
+            <p>Seventh-day Adventist High School.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="container" id="contact">
+
+    <p class="section-label">06 / CONTACT</p>
+
+    <div class="contact-box">
+
+        <h2 class="section-title">
+            Let's <span>Connect.</span>
+        </h2>
+
+        <p>
+            You can reach me for professional opportunities,
+            collaboration and technology discussions.
+        </p>
+
+        <div class="contact-buttons">
+
+            <a class="btn primary"
+               href="mailto:akhilakethireedy11@gmail.com">
+                Email Me ↗
+            </a>
+
+            <a class="btn" href="tel:+917569776371">
+                +91 75697 76371
+            </a>
+
+            <a class="btn"
+               href="https://github.com/Akhila45555/Total-project"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
+            <a class="btn"
+               href="https://www.linkedin.com/in/kethireddy-akhila-7a444632b/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn ↗
+            </a>
+
+            <a class="btn"
+               href="./Akhila%20Kethireddy(2).docx"
+               download>
+                Download Resume ↓
+            </a>
+
+        </div>
+    </div>
+</section>
+
 </main>
 
 <footer>
-  <h3 style="color:var(--teal)">Akhila Kethireddy</h3>
-  <p>Personal Technical Portfolio | Python & AI Workflows</p>
-  <p>© <span id="year"></span></p>
+    © 2026 Akhila Kethireddy · GenAI & Software Development
 </footer>
 
-<div class="modal" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal()">✕ Close</button>
-    <p class="kicker" id="modalNumber"></p>
-    <h2 id="modalTitle"></h2>
-    <p id="modalDescription"></p>
-    <h3>Typical Workflow</h3>
-    <ul id="modalSteps"></ul>
-    <h3 style="color:var(--teal)">Technologies</h3>
-    <div id="modalTags"></div>
-    <p id="modalNote" class="note"></p>
-  </div>
+<!-- PROJECT DETAILS POPUP -->
+
+<div class="modal" id="projectModal" onclick="closeOutside(event)">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle"></h2>
+
+            <button class="close-btn" onclick="closeProject()">
+                Close ✕
+            </button>
+        </div>
+
+        <div id="modalDescription"></div>
+
+    </div>
 </div>
 
 <script>
-const tasks = [
-{n:1,t:"Mock API Parsing",d:"Parse sample API responses and extract required fields.",tags:["Python","API","JSON"],w:["Prepare sample API response","Parse the response","Extract required fields","Verify output"]},
-{n:2,t:"Prompt Templates",d:"Create reusable prompts for consistent model requests.",tags:["Python","LLM"],w:["Define task context","Build prompt template","Test sample inputs","Review responses"]},
-{n:3,t:"XML Prompt Framework",d:"Use XML tags to structure prompts and context.",tags:["XML","LLM"],w:["Define XML boundaries","Structure input","Send prompt","Inspect response"]},
-{n:4,t:"Google Schema Alignment",d:"Align structured data with a documented schema.",tags:["Schema","JSON"],w:["Identify schema fields","Map input values","Validate structure","Review output"]},
-{n:5,t:"Error Handling and Repair",d:"Handle request and parsing errors.",tags:["Python","Errors","JSON"],w:["Identify failures","Add exception handling","Validate output","Test error cases"]},
-{n:6,t:"SheetDB API Integration",d:"Integrate candidate records with a configured SheetDB API.",tags:["Python","SheetDB","API"],w:["Prepare payload","Call API","Inspect response","Verify record"]},
-{n:7,t:"End-to-End Pipeline",d:"Connect processing steps into a repeatable pipeline.",tags:["Python","Pipeline"],w:["Receive input","Process and validate","Store result","Check output"]},
-{n:8,t:"Batch Processing Validation",d:"Process a batch of records and validate each result.",tags:["Python","Batch"],w:["Load records","Process records","Collect errors","Summarize results"]},
-{n:9,t:"Telemetry Audit Logging",d:"Capture audit events and validation outcomes.",tags:["Telemetry","Audit Logs"],w:["Identify events","Prepare log fields","Write log entry","Verify stored data"]},
-{n:10,t:"Firebase Validation",d:"Connect validation outcomes to a Firebase workflow.",tags:["Firebase","Firestore"],w:["Configure connection","Validate record","Write test document","Verify fields"]},
-{n:11,t:"ActivityWatch Local Deployment",d:"Set up and inspect ActivityWatch and local watchers.",tags:["ActivityWatch","Deployment"],w:["Launch ActivityWatch","Check watcher status","Inspect buckets","Confirm event collection"]},
-{n:12,t:"Developer Focus Timeline Extraction",d:"Extract activity events and arrange them into a timeline.",tags:["ActivityWatch","Timeline"],w:["Read events","Normalize timestamps","Sort chronologically","Review output"]},
-{n:13,t:"Hourly Focus Metric Sync to Firebase",d:"Calculate focus metrics and explore hourly Firebase synchronization.",tags:["Firebase","Metrics"],w:["Collect events","Calculate metrics","Send payload","Verify stored data"]},
-{n:14,t:"Day 14 Task — Confirm Title",d:"The exact Day 14 task title needs confirmation from the original folder.",tags:["Day 14","Verify"],w:["Check original Day 14 folder","Confirm objective","Add technologies","Update portfolio title"]},
-{n:15,t:"Milestone Testing",d:"Test project milestones and expected checkpoints.",tags:["Testing","Milestones"],w:["Define checkpoints","Run tests","Record failures","Retest corrections"]},
-{n:16,t:"Audio Preprocessing",d:"Prepare audio inputs for speech-processing workflows.",tags:["Audio","Python"],w:["Load audio","Check format","Apply preprocessing","Inspect prepared audio"]},
-{n:17,t:"Whisper Transcription",d:"Transcribe audio using a configured Whisper workflow.",tags:["Whisper","Speech"],w:["Prepare audio","Configure dependencies","Run transcription","Review transcript"]},
-{n:18,t:"Whisper Anomaly Detection",d:"Explore unusual results in a Whisper-related workflow.",tags:["Whisper","Detection"],w:["Prepare data","Define expected behaviour","Check unusual output","Review findings"]},
-{n:19,t:"Azure Speech SDK",d:"Explore speech processing using the Azure Speech SDK.",tags:["Azure","Speech SDK"],w:["Configure SDK","Provide test audio","Run workflow","Inspect results"]},
-{n:20,t:"Azure Pronunciation API",d:"Explore pronunciation assessment through a speech API.",tags:["Azure","Pronunciation"],w:["Prepare reference text and audio","Call API","Inspect assessment","Review scores"]},
-{n:21,t:"Unscripted Speaking Evaluation",d:"Explore evaluating unscripted speech from audio outputs.",tags:["Speech","Evaluation"],w:["Prepare speech input","Process audio","Review metrics","Check output quality"]},
-{n:22,t:"Computer Vision & Real-Time Frame Processing",d:"Process video frames for computer-vision tasks.",tags:["Computer Vision","OpenCV"],w:["Read frames","Process frames","Extract signals","Check output"]},
-{n:23,t:"Facial Landmark and Iris Tracking",d:"Explore facial landmarks and iris tracking.",tags:["OpenCV","Iris"],w:["Read frames","Detect landmarks","Locate iris landmarks","Review tracking"]},
-{n:24,t:"Gaze Mathematics using OpenCV",d:"Explore gaze calculations using landmark data.",tags:["Gaze","OpenCV"],w:["Collect landmarks","Calculate positions","Apply gaze logic","Validate results"]},
-{n:25,t:"Multi-Threaded Execution Logging",d:"Explore logging for concurrent execution.",tags:["Python","Threads"],w:["Identify concurrent work","Add logs","Run test workload","Review execution"]},
-{n:26,t:"Combined Proctor Alert Logic Engine",d:"Combine selected signals into a rule-based alert workflow.",tags:["Proctoring","Alerts"],w:["Identify signals","Define alert conditions","Combine rules","Test scenarios"]},
-{n:27,t:"Firebase Telemetry Sync",d:"Sync telemetry data into a configured Firebase workflow.",tags:["Firebase","Telemetry"],w:["Prepare payload","Validate fields","Send data","Verify records"]},
-{n:28,t:"Frontend Telemetry Display",d:"Display available telemetry in a frontend dashboard.",tags:["Frontend","JavaScript"],w:["Fetch telemetry","Format results","Render dashboard","Test error states"]},
-{n:29,t:"System Optimization",d:"Review a workflow for performance and reliability improvements.",tags:["Optimization","Python"],w:["Review implementation","Identify bottlenecks","Apply changes","Compare results"]},
-{n:30,t:"Milestone Testing",d:"Verify project milestones and expected workflow behaviour.",tags:["Testing","Validation"],w:["List acceptance checks","Run tests","Record issues","Verify fixes"]},
-{n:31,t:"LLM Tool-Calling Concepts",d:"Explore how an LLM selects tools and prepares arguments.",tags:["LLM","Tool Calling"],w:["Define tools","Provide descriptions","Validate arguments","Inspect results"]},
-{n:32,t:"Day 32 Task — Confirm Title",d:"The exact Day 32 task title needs confirmation from the original folder.",tags:["Day 32","Verify"],w:["Check original Day 32 folder","Confirm objective","Add technologies","Update portfolio title"]},
-{n:33,t:"Reftab Asset Integration",d:"Explore asset lookup or integration with Reftab.",tags:["Reftab","Assets","API"],w:["Review asset fields","Configure access","Query asset data","Verify results"]},
-{n:34,t:"Apify Web Scraping Loop",d:"Explore repeated data collection using an Apify actor or API.",tags:["Apify","Scraping"],w:["Configure source","Run test collection","Inspect records","Handle failed runs"]},
-{n:35,t:"Autonomous Talent Scraping Loop",d:"Explore automated collection of permitted job or talent information.",tags:["Automation","Talent"],w:["Define fields","Collect permitted data","Normalize records","Review results"]},
-{n:36,t:"Resume Matching Matrix",d:"Compare resume information with role requirements.",tags:["Resume","Matching"],w:["Extract resume fields","Define requirements","Compare criteria","Present summary"]},
-{n:37,t:"Agentic Fail-Safe Counter Protection",d:"Explore fail-safe logic around agent actions.",tags:["AI Agents","Fail-Safe"],w:["Define permitted actions","Track limits","Handle unsafe conditions","Test fallbacks"]},
-{n:38,t:"Ticketing API",d:"Explore creating or processing ticket records through an API.",tags:["Ticketing","REST API"],w:["Prepare ticket fields","Call endpoint","Inspect response","Verify result"]},
-{n:39,t:"AI Help Desk Agent",d:"Explore an AI help-desk workflow for user requests.",tags:["AI Agent","Help Desk"],w:["Receive request","Interpret intent","Validate action","Return response"]},
+
+/* PROJECT INFORMATION */
+
+const projects = [
+
 {
-    n: 40,
-    t: "PII Data Cleansing",
-    d: "Identify, clean, mask and validate Personally Identifiable Information (PII) in data records.",
-    tags: ["PII", "Data Cleansing", "Python", "Regex", "Data Privacy"],
-    w: [
-        "Load input data records",
-        "Identify sensitive information such as email, phone number and PAN",
-        "Validate data formats",
-        "Mask or redact sensitive values",
-        "Check cleaned data and validate the output"
+    title: "Recruitr HRMS Suite",
+
+    overview:
+    "An AI-powered recruitment solution focused on resume processing, candidate validation, recruitment data management and job matching workflows.",
+
+    points: [
+        {
+            heading: "1. AI Resume Parsing",
+            details: [
+                "Integrated Claude API for automated resume processing.",
+                "Designed XML-tagged prompts to extract candidate information.",
+                "Generated structured JSON output aligned with the Google Job Listing schema.",
+                "Implemented retry-based repair logic for invalid model responses."
+            ]
+        },
+        {
+            heading: "2. Candidate Data Validation",
+            details: [
+                "Implemented batch validation workflows for candidate records.",
+                "Used regex-based validation for fields such as PAN and DOB.",
+                "Integrated SheetDB for candidate data processing.",
+                "Identified invalid and incomplete candidate information."
+            ]
+        },
+        {
+            heading: "3. Audit Logging and Data Management",
+            details: [
+                "Integrated Firebase Firestore for validation logging.",
+                "Stored candidate IDs, validation status and error details.",
+                "Maintained audit and telemetry records."
+            ]
+        },
+        {
+            heading: "4. Candidate Job Matching",
+            details: [
+                "Worked on resume-to-job matching score matrices.",
+                "Developed a talent-scraping workflow using Apify.",
+                "Supported candidate matching and recruitment data processing."
+            ]
+        },
+        {
+            heading: "5. Candidate Data Privacy",
+            details: [
+                "Worked on candidate PII data-handling mechanisms.",
+                "Focused on responsible processing of candidate information."
+            ]
+        }
     ],
-    note: "Use sample or authorized data. Mask sensitive values before displaying or storing them."
+
+    technologies:
+    "Python, Claude API, XML Prompting, JSON, Regex, SheetDB, Firebase Firestore, Apify."
+},
+
+{
+    title: "AI Assessments Suite",
+
+    overview:
+    "An AI-based assessment solution that supports candidate evaluation through speech processing, pronunciation assessment and computer vision.",
+
+    points: [
+        {
+            heading: "1. Speech Transcription",
+            details: [
+                "Integrated OpenAI Whisper for audio transcription.",
+                "Converted candidate speech into text.",
+                "Worked on anomaly detection using low avg_logprob segments."
+            ]
+        },
+        {
+            heading: "2. Speech and Pronunciation Assessment",
+            details: [
+                "Integrated Groq Speech SDK.",
+                "Worked on pronunciation assessment.",
+                "Supported unscripted speaking evaluation."
+            ]
+        },
+        {
+            heading: "3. Computer Vision",
+            details: [
+                "Used OpenCV for image and video processing.",
+                "Implemented facial-landmark tracking.",
+                "Worked on iris tracking and visual monitoring."
+            ]
+        },
+        {
+            heading: "4. Real-Time Processing",
+            details: [
+                "Developed multi-threaded capture loops.",
+                "Processed assessment-related audio and visual data."
+            ]
+        },
+        {
+            heading: "5. Firebase Telemetry",
+            details: [
+                "Integrated Firebase for telemetry synchronization.",
+                "Worked on frontend telemetry display for live alerts."
+            ]
+        }
+    ],
+
+    technologies:
+    "Python, OpenAI Whisper, Groq Speech SDK, Groq Pronunciation Assessment, OpenCV, Firebase, Multi-threading."
+},
+
+{
+    title: "AI Automation Agents",
+
+    overview:
+    "An AI automation solution that uses LLM tool-calling to support operational tasks, asset management and help-desk ticket workflows.",
+
+    points: [
+        {
+            heading: "1. LLM Tool Calling",
+            details: [
+                "Developed AI agents capable of selecting and calling tools.",
+                "Connected LLM workflows with external REST APIs.",
+                "Processed API responses during agent execution."
+            ]
+        },
+        {
+            heading: "2. Asset Management Automation",
+            details: [
+                "Integrated Snipe-IT API.",
+                "Developed an LLM tool-calling workflow to update assets.",
+                "Connected AI agent actions with asset management services."
+            ]
+        },
+        {
+            heading: "3. Help Desk Automation",
+            details: [
+                "Integrated ticketing REST APIs.",
+                "Developed an AI agent to read unassigned support tickets.",
+                "Enabled the agent workflow to generate ticket replies through the API."
+            ]
+        },
+        {
+            heading: "4. Agent Fail-Safe Mechanism",
+            details: [
+                "Implemented iteration-limit protection.",
+                "Stopped agent loops after a fixed number of iterations.",
+                "Helped prevent uncontrolled execution and unnecessary API usage."
+            ]
+        }
+    ],
+
+    technologies:
+    "Python, LLM APIs, Tool Calling, Snipe-IT, Zammad / OS-Ticket REST APIs."
+},
+
+{
+    title: "Team Activity Tracking System",
+
+    overview:
+    "A team activity tracking solution designed to collect employee computer activity metrics, process focus timelines and present summarized information through a central dashboard.",
+
+    points: [
+        {
+            heading: "1. Activity Monitoring",
+            details: [
+                "Deployed ActivityWatch locally.",
+                "Worked with ActivityWatch window and AFK watchers.",
+                "Retrieved application usage events."
+            ]
+        },
+        {
+            heading: "2. Data Collection and Processing",
+            details: [
+                "Developed Python scripts to retrieve activity data.",
+                "Extracted developer focus timelines.",
+                "Processed application usage and activity durations."
+            ]
+        },
+        {
+            heading: "3. Hourly Metrics",
+            details: [
+                "Processed activity information into hourly metrics.",
+                "Prepared summarized focus and activity information."
+            ]
+        },
+        {
+            heading: "4. Firebase Integration",
+            details: [
+                "Integrated Firebase Firestore.",
+                "Synchronized hourly metrics to Firebase.",
+                "Supported centralized activity data storage."
+            ]
+        },
+        {
+            heading: "5. Dashboard Development",
+            details: [
+                "Developed frontend views using HTML and CSS.",
+                "Used JavaScript to present activity information.",
+                "Supported a central dashboard for team activity metrics."
+            ]
+        }
+    ],
+
+    technologies:
+    "Python, ActivityWatch, Firebase Firestore, HTML, CSS, JavaScript."
+},
+
+{
+    title: "V2Ray ESS Portal Access Solution",
+
+    overview:
+    "A secure access solution developed to support connectivity to the company's Employee Self-Service (ESS) portal using V2Ray.",
+
+    points: [
+        {
+            heading: "1. Secure Access Setup",
+            details: [
+                "Worked on a dedicated V2Ray-based access solution.",
+                "Supported secure connectivity to the company ESS portal."
+            ]
+        },
+        {
+            heading: "2. Connectivity Support",
+            details: [
+                "Worked with VPN and proxy-related configurations.",
+                "Supported ESS portal access through the configured solution."
+            ]
+        },
+        {
+            heading: "3. Data Consumption Comparison",
+            details: [
+                "Compared measured data consumption against the Outline-based setup.",
+                "Evaluated differences in data usage.",
+                "Contributed to the effort to reduce operating costs."
+            ]
+        }
+    ],
+
+    technologies:
+    "V2Ray, Outline VPN, Networking, Secure Access Configuration."
 }
 ];
 
-const projects = {
- team:{
-  title:"Team Activity Monitoring System",
-  description:"Collect activity events, process metrics, store records and display dashboard summaries.",
-  tags:["Python","ActivityWatch","FastAPI","Supabase","HTML/CSS/JavaScript"],
-  w:["ActivityWatch collects available local events","tracker.py processes events and activity metrics","FastAPI receives tracker data","Supabase stores records when configured","Dashboard presents activity summaries"],
-  note:"Describe it as a live system only after confirming the components are connected and working."
- },
- vpn:{
-  title:"VPN Configuration & Security",
-  description:"A separate project for VPN setup, configuration, connection testing and network troubleshooting.",
-  tags:["VPN","Networking","Security"],
-  w:["Identify requirements and the VPN tool","Configure using authorized settings","Test the connection","Review connectivity and security","Document verified results"],
-  note:"Add the exact VPN technology and implementation details after confirming the tool used."
- }
-};
+/* SHOW PROJECT DETAILS */
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+function showProject(index) {
+
+    const project = projects[index];
+
+    document.getElementById("modalTitle").innerText =
+        project.title;
+
+    let content = `
+        <h3>PROJECT OVERVIEW</h3>
+        <p>${project.overview}</p>
+    `;
+
+    project.points.forEach(function(section) {
+
+        content += `
+            <h3>${section.heading}</h3>
+            <ul>
+        `;
+
+        section.details.forEach(function(point) {
+            content += `<li>${point}</li>`;
+        });
+
+        content += `</ul>`;
+    });
+
+    content += `
+        <h3>TECHNOLOGIES USED</h3>
+        <div class="tech-list">
+            ${project.technologies}
+        </div>
+    `;
+
+    document.getElementById("modalDescription").innerHTML =
+        content;
+
+    document.getElementById("projectModal").style.display =
+        "flex";
+
+    document.body.style.overflow = "hidden";
 }
 
-function renderTasks(){
- const query=document.getElementById("search").value.trim().toLowerCase();
- const filtered=tasks.filter(task=>
-  [task.t,task.d,...task.tags].join(" ").toLowerCase().includes(query)
- );
- document.getElementById("taskGrid").innerHTML=filtered.map(task=>`
-  <article class="task-card">
-   <div class="task-number">DAY ${String(task.n).padStart(2,"0")}</div>
-   <h3>${escapeHTML(task.t)}</h3>
-   <p>${escapeHTML(task.d)}</p>
-   <div class="tags">${task.tags.map(tag=>`<span class="tag">${escapeHTML(tag)}</span>`).join("")}</div>
-   <button class="details-btn" data-task="${task.n}">View Task Details ↗</button>
-  </article>
- `).join("");
- document.getElementById("resultCount").textContent=`${filtered.length} of ${tasks.length} tasks`;
- document.getElementById("empty").style.display=filtered.length?"none":"block";
+/* CLOSE PROJECT DETAILS */
+
+function closeProject() {
+
+    document.getElementById("projectModal").style.display =
+        "none";
+
+    document.body.style.overflow = "auto";
 }
 
-function showDetails(data,label){
- document.getElementById("modalNumber").textContent=label;
- document.getElementById("modalTitle").textContent=data.title||data.t;
- document.getElementById("modalDescription").textContent=data.description||data.d;
- document.getElementById("modalSteps").innerHTML=data.w.map(step=>`<li>${escapeHTML(step)}</li>`).join("");
- document.getElementById("modalTags").innerHTML=data.tags.map(tag=>`<span class="tag">${escapeHTML(tag)}</span>`).join("");
- document.getElementById("modalNote").textContent=data.note||"This summary is based on the available task title. Confirm the actual code and results against your task documentation.";
- document.getElementById("taskModal").classList.add("open");
+/* CLOSE OUTSIDE POPUP */
+
+function closeOutside(event) {
+
+    if (event.target.id === "projectModal") {
+        closeProject();
+    }
 }
 
-function openProject(key){
- if(projects[key]) showDetails(projects[key],"MAJOR PROJECT");
-}
+/* ESCAPE KEY */
 
-function closeModal(){
- document.getElementById("taskModal").classList.remove("open");
-}
+document.addEventListener("keydown", function(event) {
 
-document.getElementById("taskGrid").addEventListener("click",event=>{
- const button=event.target.closest("[data-task]");
- if(!button)return;
- const task=tasks.find(item=>item.n===Number(button.dataset.task));
- if(task)showDetails({...task,title:task.t},"DAY "+String(task.n).padStart(2,"0"));
+    if (event.key === "Escape") {
+        closeProject();
+    }
+
 });
 
-document.getElementById("search").addEventListener("input",renderTasks);
-
-document.getElementById("taskModal").addEventListener("click",event=>{
- if(event.target.id==="taskModal")closeModal();
-});
-
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape")closeModal();
-});
-
-document.getElementById("year").textContent=new Date().getFullYear();
-renderTasks();
 </script>
+
 </body>
 </html>
